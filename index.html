@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>狮丹努第一分公司17楼 · 2026年Q1Q2总结与H2部署</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e1117;--ink2:#1a1f2e;--ink3:#242b3d;--ink4:#2e3650;--line:rgba(255,255,255,0.06);--line2:rgba(255,255,255,0.11);--line3:rgba(255,255,255,0.18);--fg:#dde3f0;--fg2:#9099b3;--fg3:#5a6282;--fg4:#363d55;--c3:#5b9fff;--c3b:rgba(91,159,255,0.13);--c31:#2dd4aa;--c31b:rgba(45,212,170,0.13);--c4:#fdb94a;--c4b:rgba(253,185,74,0.13);--c26:#f06080;--c26b:rgba(240,96,128,0.13);--cx:#b48fff;--pos:#2dd4aa;--neg:#f06080;--warn:#fdb94a;--info:#5b9fff;--gold:#c9a84c}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--fg);font-family:'Noto Sans SC',sans-serif;font-size:14px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.hero{min-height:220px;background:var(--ink2);border-bottom:1px solid var(--line2);padding:52px 64px 44px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 700px 350px at 85% 50%,rgba(91,159,255,0.07),transparent 70%);pointer-events:none}
+.hero::after{content:'2026';position:absolute;right:40px;bottom:-30px;font-family:'Noto Serif SC',serif;font-size:200px;font-weight:900;color:rgba(255,255,255,0.022);line-height:1;pointer-events:none;letter-spacing:-10px}
+.eye{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2.5px;color:var(--c3);text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-family:'Noto Serif SC',serif;font-size:30px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:8px}
+.hero-desc{font-size:13px;color:var(--fg2);max-width:700px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.chip{font-family:'DM Mono',monospace;font-size:11px;padding:4px 12px;border-radius:20px;background:var(--ink3);border:1px solid var(--line2);color:var(--fg2)}
+.chip.hi{background:var(--c3b);border-color:rgba(91,159,255,.3);color:var(--c3)}
+nav{background:var(--ink2);border-bottom:1px solid var(--line);padding:0 64px;display:flex;position:sticky;top:0;z-index:200;overflow-x:auto}
+nav a{display:block;padding:13px 15px;font-size:12px;color:var(--fg3);text-decoration:none;border-bottom:2px solid transparent;transition:.2s;white-space:nowrap}
+nav a:hover{color:var(--fg2)}nav a.on{color:var(--c3);border-bottom-color:var(--c3)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 64px}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+.sh{margin-bottom:26px}.sn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--c3);margin-bottom:8px;text-transform:uppercase}
+.st{font-family:'Noto Serif SC',serif;font-size:21px;font-weight:600;color:#fff;margin-bottom:6px}
+.sd{font-size:13px;color:var(--fg2);line-height:1.65;padding:12px 16px;background:var(--ink3);border-left:3px solid var(--c3);border-radius:0 6px 6px 0;margin-top:10px}
+.kg4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:18px}
+.kg2{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:18px}
+.kc{background:var(--ink3);border:1px solid var(--line);border-radius:10px;padding:17px 19px;position:relative;overflow:hidden}
+.kc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.kc.c3::before{background:var(--c3)}.kc.c31::before{background:var(--c31)}.kc.c4::before{background:var(--c4)}.kc.c26::before{background:var(--c26)}.kc.cx::before{background:var(--cx)}.kc.gold::before{background:var(--gold)}
+.kl{font-size:11px;color:var(--fg2);margin-bottom:5px}.kv{font-family:'DM Mono',monospace;font-size:25px;font-weight:500;color:#fff;line-height:1.1}
+.ku{font-size:12px;color:var(--fg3);margin-left:2px}.kd{font-size:12px;margin-top:4px}.kd.pos{color:var(--pos)}.kd.neg{color:var(--neg)}.kd.warn{color:var(--warn)}.ks{font-size:11px;color:var(--fg3);margin-top:2px}
+.gauge-row{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}
+.gauge-card{background:var(--ink3);border:1px solid var(--line);border-radius:10px;padding:18px;text-align:center}
+.glbl{font-size:12px;color:var(--fg2);margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.gwrap{position:relative;width:130px;height:75px;margin:0 auto 8px}
+.gwrap svg{width:130px;height:75px}
+.gpct{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:20px;font-weight:500}
+.gsub{font-size:11px;color:var(--fg3);margin-top:4px}
+.gtag{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;margin-top:6px;letter-spacing:.5px}
+.gtag.ok{background:rgba(45,212,170,.1);color:var(--pos)}.gtag.warn{background:rgba(253,185,74,.1);color:var(--warn)}.gtag.bad{background:rgba(240,96,128,.1);color:var(--neg)}
+.tw{overflow-x:auto;border-radius:10px;border:1px solid var(--line);margin-bottom:18px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead th{background:var(--ink3);padding:9px 13px;text-align:right;font-size:11px;color:var(--fg2);font-weight:500;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th:first-child{text-align:left}
+tbody td{padding:8px 13px;text-align:right;border-bottom:1px solid var(--line);font-family:'DM Mono',monospace;font-size:12px;color:var(--fg)}
+tbody td:first-child{text-align:left;font-family:'Noto Sans SC',sans-serif;font-size:12.5px}
+tbody tr:last-child td{border-bottom:none}tbody tr:hover td{background:rgba(255,255,255,.02)}
+.tr-total td{background:var(--ink4)!important;font-weight:600;border-top:1px solid var(--line2)}
+.pos-c{color:var(--pos)!important}.neg-c{color:var(--neg)!important}.warn-c{color:var(--warn)!important}
+.cw{background:var(--ink3);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
+.ct{font-size:13px;color:var(--fg2);margin-bottom:13px;font-weight:500}
+.cl{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.cli{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--fg2)}
+.cld{width:10px;height:10px;border-radius:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.dh{display:flex;align-items:center;gap:13px;padding:15px 19px;background:var(--ink3);border-radius:10px;border:1px solid var(--line);margin-bottom:16px}
+.dbadge{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;padding:4px 11px;border-radius:20px;letter-spacing:.5px}
+.dbadge.c3{background:var(--c3b);color:var(--c3);border:1px solid rgba(91,159,255,.3)}
+.dbadge.c31{background:var(--c31b);color:var(--c31);border:1px solid rgba(45,212,170,.3)}
+.dbadge.c4{background:var(--c4b);color:var(--c4);border:1px solid rgba(253,185,74,.3)}
+.dbadge.c26{background:var(--c26b);color:var(--c26);border:1px solid rgba(240,96,128,.3)}
+.dn{font-size:15px;font-weight:600;color:#fff}.dm{font-size:12px;color:var(--fg2)}
+.dtrg{margin-left:auto;text-align:right}.dtrgl{font-size:11px;color:var(--fg3)}.dtrgv{font-family:'DM Mono',monospace;font-size:16px;font-weight:500}
+.pb-item{margin-bottom:12px}
+.pb-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.pb-label span:first-child{color:var(--fg2)}.pb-label span:last-child{font-family:'DM Mono',monospace;color:var(--fg)}
+.pb-track{height:5px;background:var(--ink4);border-radius:3px;overflow:hidden}
+.pb-fill{height:100%;border-radius:3px}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:18px}
+.pc{background:var(--ink3);border:1px solid var(--line);border-radius:10px;padding:17px 17px 14px}
+.pp{font-family:'DM Mono',monospace;font-size:10px;color:var(--fg3);letter-spacing:1px;margin-bottom:5px;text-transform:uppercase}
+.pt{font-size:13px;font-weight:600;color:#fff;margin-bottom:11px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.pi{font-size:12px;color:var(--fg2);padding:4px 0 4px 13px;border-left:2px solid var(--line2);margin-bottom:5px;line-height:1.6}
+.pi.hi{border-left-color:var(--c3);color:var(--fg)}.pi.ok{border-left-color:var(--pos)}.pi.warn{border-left-color:var(--warn)}.pi.bad{border-left-color:var(--neg)}
+.risk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:18px}
+.rc{border-radius:10px;padding:15px 17px;border:1px solid}
+.rc.h{background:rgba(240,96,128,.05);border-color:rgba(240,96,128,.2)}.rc.m{background:rgba(253,185,74,.05);border-color:rgba(253,185,74,.2)}.rc.l{background:rgba(45,212,170,.05);border-color:rgba(45,212,170,.2)}.rc.i{background:rgba(91,159,255,.05);border-color:rgba(91,159,255,.2)}
+.rtag{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.rc.h .rtag{color:var(--neg)}.rc.m .rtag{color:var(--warn)}.rc.l .rtag{color:var(--pos)}.rc.i .rtag{color:var(--info)}
+.rtit{font-size:13px;font-weight:600;color:#fff;margin-bottom:6px}.rbody{font-size:12px;color:var(--fg2);line-height:1.65}
+.conclusion{background:var(--ink3);border:1px solid var(--line2);border-radius:10px;padding:26px 30px;margin-top:26px}
+.conclusion h3{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:600;color:#fff;margin-bottom:14px}
+.conclusion p{font-size:13px;color:var(--fg2);line-height:2;margin-bottom:11px}
+.conclusion p:last-child{margin-bottom:0}
+hr.dv{border:none;border-top:1px solid var(--line);margin:22px 0}
+em.pos{font-style:normal;color:var(--pos);font-weight:500}em.neg{font-style:normal;color:var(--neg);font-weight:500}em.warn{font-style:normal;color:var(--warn);font-weight:500}em.hi{font-style:normal;color:#fff;font-weight:500}
+footer{padding:26px 64px;text-align:center;font-size:11px;font-family:'DM Mono',monospace;color:var(--fg3);border-top:1px solid var(--line)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}section{animation:fadeUp .45s ease both}
+@media(max-width:900px){.hero,.wrap,nav,footer{padding-left:22px;padding-right:22px}.kg4,.gauge-row,.plan-grid,.risk-grid{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+@media(max-width:580px){.kg4,.gauge-row,.plan-grid,.risk-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="eye">宁波狮丹努进出口有限公司第一分公司17楼 · 内部管理报告</div>
+  <h1>四部门2026年经营总结与工作部署<br><span style="font-size:20px;color:var(--fg2)">Q1总结 · Q2复盘 · H2计划</span></h1>
+  <div class="hero-desc">数据截至2026年8月 · 整合维度总表0429、月度财务报表（含4月实拍）、1–8月利润预估<br>结合4月20日全楼工作会议，系统梳理年度目标路径与下半年工作重点</div>
+  <div class="chips">
+    <span class="chip hi">1–8月利润预估 1,520.38万元</span>
+    <span class="chip hi">全年销售目标 36,400万</span>
+    <span class="chip hi">全年创汇目标 5,250万美</span>
+    <span class="chip">49人 · 三部15 · 31部10.5 · 四部12.1 · 26部11.5</span>
+  </div>
+</div>
+
+<nav>
+  <a href="#q1" class="on">01&nbsp;Q1总结</a>
+  <a href="#q2">02&nbsp;Q2复盘</a>
+  <a href="#profit">03&nbsp;利润分析</a>
+  <a href="#gauge">04&nbsp;全年进度</a>
+  <a href="#dept">05&nbsp;部门详解</a>
+  <a href="#h2">06&nbsp;H2部署</a>
+  <a href="#risk">07&nbsp;工作结论</a>
+</nav>
+
+<div class="wrap">
+
+<!-- 01 Q1 -->
+<section id="q1">
+<div class="sh"><div class="sn">01 · Q1 REVIEW</div><div class="st">第一季度总结（1–3月）</div>
+<div class="sd">Q1全楼累计销售<em class="hi">9,475万</em>，同比2025年Q1（8,817万）<em class="pos">+7.5%</em>；创汇1,363万美同比<em class="pos">+9.5%</em>。开局超预期，四部（+14%）和31部（+19%）领跑，26部因O'Stin年初淡季拖后腿。全楼利润率6.40%，较25年同期<em class="neg">下滑0.69ppt</em>，增收不增利的结构问题开始显现。</div></div>
+<div class="kg4">
+  <div class="kc cx"><div class="kl">Q1合计销售</div><div class="kv">9,475<span class="ku">万</span></div><div class="kd pos">↑ +7.5% vs 25年Q1</div></div>
+  <div class="kc cx"><div class="kl">Q1合计创汇</div><div class="kv">1,363<span class="ku">万$</span></div><div class="kd pos">↑ +9.5% vs 25年Q1</div></div>
+  <div class="kc cx"><div class="kl">Q1利润率</div><div class="kv">6.40<span class="ku">%</span></div><div class="kd neg">↓ 0.69ppt vs 25年Q1（7.09%）</div></div>
+  <div class="kc cx"><div class="kl">Q1毛利率</div><div class="kv">15.09<span class="ku">%</span></div><div class="kd neg">↓ 2.15ppt vs 25年Q1（17.24%）</div></div>
+</div>
+<div class="kg4">
+  <div class="kc c3"><div class="kl">三部 Q1</div><div class="kv">4,003<span class="ku">万</span></div><div class="kd pos">↑+8.0% · 创汇572万$</div><div class="ks">Just Jeans同比+239%为年度亮点</div></div>
+  <div class="kc c31"><div class="kl">31部 Q1</div><div class="kv">962<span class="ku">万</span></div><div class="kd pos">↑+19.4% · 创汇138万$</div><div class="ks">Etam持续好转；利润率+1.48ppt</div></div>
+  <div class="kc c4"><div class="kl">四部 Q1</div><div class="kv">2,984<span class="ku">万</span></div><div class="kd pos">↑+14.3% · 创汇433万$</div><div class="ks">Cortefiel Q1同比爆发+384%</div></div>
+  <div class="kc c26"><div class="kl">26部 Q1</div><div class="kv">1,526<span class="ku">万</span></div><div class="kd neg">↓−10.4% · 创汇220万$</div><div class="ks">O'Stin淡季；全年目标进度仅21%</div></div>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>部门</th><th>Q1销售（万）</th><th>同比25年Q1</th><th>Q1创汇（万$）</th><th>Q1利润率</th><th>vs 25年Q1利润率</th><th>全年目标进度</th><th>核心驱动</th></tr></thead>
+  <tbody>
+    <tr><td>三部（周妍/周洁）</td><td>4,003</td><td class="pos-c">+8.0%</td><td>572</td><td class="warn-c">7.16%</td><td class="neg-c">↓0.89ppt</td><td class="warn-c">29.0%</td><td>Just Jeans大幅提升</td></tr>
+    <tr><td>31部（周妍/陈丽微）</td><td>962</td><td class="pos-c">+19.4%</td><td>138</td><td class="pos-c">5.80%（↑）</td><td class="pos-c">↑1.48ppt</td><td class="neg-c">16.2%</td><td>Etam回流 · Supre增长</td></tr>
+    <tr><td>四部（姜露平/高小娜）</td><td>2,984</td><td class="pos-c">+14.3%</td><td>433</td><td class="warn-c">6.01%</td><td class="neg-c">↓0.58ppt</td><td class="pos-c">32.3%</td><td>Cortefiel爆发 · Big W稳定</td></tr>
+    <tr><td>26部（姜露平/沈优优）</td><td>1,526</td><td class="neg-c">−10.4%</td><td>220</td><td class="warn-c">5.98%</td><td class="neg-c">↓0.70ppt</td><td class="neg-c">20.6%</td><td>O'Stin年初淡季</td></tr>
+    <tr class="tr-total"><td>17楼合计</td><td>9,475</td><td class="pos-c">+7.5%</td><td>1,363</td><td class="warn-c">6.40%</td><td class="neg-c">↓0.69ppt</td><td class="warn-c">26.0%</td><td>—</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<!-- 02 Q2 -->
+<section id="q2">
+<div class="sh"><div class="sn">02 · Q2 REVIEW</div><div class="st">第二季度复盘（4–6月）</div>
+<div class="sd">Q2全楼销售<em class="hi">10,471万</em>，同比<em class="pos">+12.8%</em>，是2026年迄今增速最快的季度。主要驱动力为26部O'Stin旺季（5月1,827万+6月1,638万）。但4月全楼销售仅2,503万，同比−6%，主要体现在Cotton On Plush Fleece当季数量大幅减少。四部4月利润率骤降至<em class="neg">1.37%</em>，是Q2最大隐忧。</div></div>
+<div class="kg4">
+  <div class="kc cx"><div class="kl">Q2合计销售</div><div class="kv">10,471<span class="ku">万</span></div><div class="kd pos">↑+12.8% vs 25年Q2（9,279万）</div></div>
+  <div class="kc cx"><div class="kl">Q2合计创汇</div><div class="kv">1,479<span class="ku">万$</span></div><div class="kd pos">↑+13.5% vs 25年Q2</div></div>
+  <div class="kc cx"><div class="kl">4月全楼利润率</div><div class="kv">4.72<span class="ku">%</span></div><div class="kd neg">全年最低月 · ↓1.58ppt vs 25年同月</div></div>
+  <div class="kc cx"><div class="kl">Q2销售峰值</div><div class="kv">5月<span class="ku">3,905万</span></div><div class="kd pos">26部5月1,827万驱动</div></div>
+</div>
+<div style="font-size:13px;color:var(--fg);font-weight:600;margin-bottom:12px">★ 4月财务报表关键数据</div>
+<div class="tw"><table>
+  <thead><tr><th>部门</th><th>4月销售（万）</th><th>同比</th><th>4月创汇（万$）</th><th>1–4月累计销售</th><th>1–4月累计创汇</th><th>4月利润率</th><th>1–4月利润率</th></tr></thead>
+  <tbody>
+    <tr><td>三部</td><td>894</td><td class="neg-c">−20.3%</td><td>131</td><td>4,822</td><td>701</td><td class="warn-c">5.83%</td><td class="warn-c">6.91%</td></tr>
+    <tr><td>31部</td><td>504</td><td class="pos-c">+6% (est)</td><td>74</td><td>1,455</td><td>212</td><td class="pos-c">6.57%</td><td class="warn-c">6.07%</td></tr>
+    <tr><td>四部</td><td>718</td><td class="pos-c">+13%</td><td>105</td><td>3,689</td><td>539</td><td class="neg-c">1.37% ⚠</td><td class="warn-c">5.11%</td></tr>
+    <tr><td>26部</td><td>387</td><td class="neg-c">−6%</td><td>57</td><td>1,913</td><td>277</td><td class="warn-c">5.94%</td><td class="warn-c">5.97%</td></tr>
+    <tr class="tr-total"><td>合计</td><td>2,503</td><td class="neg-c">−6.0%</td><td>367</td><td>11,879</td><td>1,729</td><td class="neg-c">4.72%</td><td class="warn-c">6.10%</td></tr>
+  </tbody>
+</table></div>
+<div class="kg4">
+  <div class="kc c3"><div class="kl">三部 Q2</div><div class="kv">2,770<span class="ku">万</span></div><div class="kd neg">↓−15.7% vs 25年Q2（3,285万）</div><div class="ks">4月跌幅大，5–6月部分修复</div></div>
+  <div class="kc c31"><div class="kl">31部 Q2</div><div class="kv">1,405<span class="ku">万</span></div><div class="kd pos">↑+30.7% vs 25年Q2（1,074万）</div><div class="ks">Etam+Supre双线发力，Q2最亮</div></div>
+  <div class="kc c4"><div class="kl">四部 Q2</div><div class="kv">2,444<span class="ku">万</span></div><div class="kd pos">↑+8.4% vs 25年Q2（2,255万）</div><div class="ks">销售稳健；4月利润率异常⚠</div></div>
+  <div class="kc c26"><div class="kl">26部 Q2</div><div class="kv">3,852<span class="ku">万</span></div><div class="kd pos">↑+79.6% vs 25年Q2（2,143万）</div><div class="ks">旺季爆发，全楼Q2绝对主力</div></div>
+</div>
+</section>
+
+<!-- 03 PROFIT -->
+<section id="profit">
+<div class="sh"><div class="sn">03 · PROFIT ANALYSIS</div><div class="st">利润深度分析（Q1实际 + 1–8月预估）</div>
+<div class="sd">1–8月全楼预估利润合计<em class="hi">1,520.38万元</em>，三部贡献最大（596万，占39.2%），整体利润率约5.6%。核心问题：四部Big W和Auchan商超订单受利率和原材料价格影响，利润率大幅度降低。全楼毛利率三年持续下滑，需从客户结构和工厂选择两端同步应对。</div></div>
+<div class="kg4">
+  <div class="kc c3"><div class="kl">三部 1–8月利润预估</div><div class="kv">596<span class="ku">万</span></div><div class="kd pos">占全楼39.2%，利润率约6.7%</div></div>
+  <div class="kc c31"><div class="kl">31部 1–8月利润预估</div><div class="kv">196.88<span class="ku">万</span></div><div class="kd warn">利润率约5.7%，体量小</div></div>
+  <div class="kc c4"><div class="kl">四部 1–8月利润预估</div><div class="kv">366.5<span class="ku">万</span></div><div class="kd neg">利润率约4.5%，全楼偏低</div></div>
+  <div class="kc c26"><div class="kl">26部 1–8月利润预估</div><div class="kv">361<span class="ku">万</span></div><div class="kd warn">利润率约5.4%，155天账期压利</div></div>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>部门</th><th>1–8月销售（万）</th><th>1–8月利润（万）</th><th>预估利润率</th><th>Q1利润率</th><th>主要压力因素</th></tr></thead>
+  <tbody>
+    <tr><td>三部</td><td>8,926.33</td><td class="pos-c">596</td><td class="pos-c">～6.7%</td><td class="warn-c">7.16%</td><td>SLEEPWEAR流失 · COG价格压缩 · 越南产品成本</td></tr>
+    <tr><td>31部</td><td>3,455.27</td><td class="warn-c">196.88</td><td class="warn-c">～5.7%</td><td class="pos-c">5.80%（↑）</td><td>Men/Lady小批量低价 · 开发成本分摊</td></tr>
+    <tr><td>四部</td><td>8,158.83</td><td class="neg-c">366.5</td><td class="neg-c">～4.5%</td><td class="warn-c">6.01%</td><td>Big W和Auchan商超订单受利率和原材料价格影响，利润率大幅度降低。</td></tr>
+    <tr><td>26部</td><td>6,663.25</td><td class="warn-c">361</td><td class="warn-c">～5.4%</td><td class="warn-c">5.98%</td><td>O'Stin 155天账期限制低成本工厂 · 汇率波动</td></tr>
+    <tr class="tr-total"><td>17楼合计</td><td>27,203.68</td><td>1,520.38</td><td class="warn-c">～5.6%</td><td class="warn-c">6.40%</td><td>毛利率三年累计↓3ppt+</td></tr>
+  </tbody>
+</table></div>
+<div class="g2">
+  <div class="cw"><div class="ct">1–8月利润构成及占比</div><div style="position:relative;height:200px"><canvas id="profitChart"></canvas></div></div>
+  <div class="cw"><div class="ct">各部门利润率横向对比（Q1 vs 1–8月预估）</div><div style="position:relative;height:200px"><canvas id="marginChart"></canvas></div></div>
+</div>
+</section>
+
+<!-- 04 GAUGE -->
+<section id="gauge">
+<div class="sh"><div class="sn">04 · PROGRESS DASHBOARD</div><div class="st">全年目标进度仪表盘（截至8月）</div></div>
+<div class="gauge-row">
+  <div class="gauge-card"><div class="glbl"><span class="dot" style="background:var(--c3)"></span>进出口三部</div>
+    <div class="gwrap"><svg viewBox="0 0 130 75"><path d="M10,70 A55,55 0 0,1 120,70" fill="none" stroke="#2e3650" stroke-width="10" stroke-linecap="round"/><path d="M10,70 A55,55 0 0,1 120,70" fill="none" stroke="#5b9fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="172.8" stroke-dashoffset="61.0"/></svg><div class="gpct" style="color:var(--c3)">65%</div></div>
+    <div class="gsub">8,926.33 / 13,790万</div><div class="gtag warn">⚠ 接近时间进度</div>
+  </div>
+  <div class="gauge-card"><div class="glbl"><span class="dot" style="background:var(--c31)"></span>进出口31部</div>
+    <div class="gwrap"><svg viewBox="0 0 130 75"><path d="M10,70 A55,55 0 0,1 120,70" fill="none" stroke="#2e3650" stroke-width="10" stroke-linecap="round"/><path d="M10,70 A55,55 0 0,1 120,70" fill="none" stroke="#2dd4aa" stroke-width="10" stroke-linecap="round" stroke-dasharray="172.8" stroke-dashoffset="72.5"/></svg><div class="gpct" style="color:var(--c31)">58%</div></div>
+    <div class="gsub">3,455.27 / 5,950万</div><div class="gtag warn">⚠ 落后9pp</div>
+  </div>
+  <div class="gauge-card"><div class="glbl"><span class="dot" style="background:var(--c4)"></span>进出口四部</div>
+    <div class="gwrap"><svg viewBox="0 0 130 75"><path d="M10,70 A55,55 0 0,1 120,70" fill="none" stroke="#2e3650" stroke-width="10" stroke-linecap="round"/><path d="M10,70 A55,55 0 0,1 120,70" fill="none" stroke="#fdb94a" stroke-width="10" stroke-linecap="round" stroke-dasharray="172.8" stroke-dashoffset="20.2"/></svg><div class="gpct" style="color:var(--c4)">88%</div></div>
+    <div class="gsub">8,158.83 / 9,240万</div><div class="gtag ok">✅ 超进度22pp</div>
+  </div>
+  <div class="gauge-card"><div class="glbl"><span class="dot" style="background:var(--c26)"></span>进出口26部</div>
+    <div class="gwrap"><svg viewBox="0 0 130 75"><path d="M10,70 A55,55 0 0,1 120,70" fill="none" stroke="#2e3650" stroke-width="10" stroke-linecap="round"/><path d="M10,70 A55,55 0 0,1 120,70" fill="none" stroke="#f06080" stroke-width="10" stroke-linecap="round" stroke-dasharray="172.8" stroke-dashoffset="17.6"/></svg><div class="gpct" style="color:var(--c26)">90%</div></div>
+    <div class="gsub">6,663.25 / 7,420万</div><div class="gtag ok">✅ 超进度23pp</div>
+  </div>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>部门</th><th>1–8月销售</th><th>全年目标</th><th>销售进度</th><th>1–8月创汇（万$）</th><th>创汇目标（万$）</th><th>创汇进度</th><th>9–12月销售缺口</th><th>9–12月创汇缺口</th></tr></thead>
+  <tbody>
+    <tr><td>三部</td><td>8,926.33</td><td>13,790</td><td class="warn-c">64.7%</td><td>1,275.19</td><td>1,970</td><td class="warn-c">64.7%</td><td class="neg-c">4,863.67万</td><td class="neg-c">694.81万$</td></tr>
+    <tr><td>31部</td><td>3,455.27</td><td>5,950</td><td class="warn-c">58.1%</td><td>493.61</td><td>900</td><td class="warn-c">54.8%</td><td class="neg-c">2,494.73万</td><td class="neg-c">406.39万$</td></tr>
+    <tr><td>四部</td><td>8,158.83</td><td>9,240</td><td class="pos-c">88.3%</td><td>1,177.18</td><td>1,320</td><td class="pos-c">89.2%</td><td class="pos-c">1,081.17万</td><td class="pos-c">142.82万$</td></tr>
+    <tr><td>26部</td><td>6,663.25</td><td>7,420</td><td class="pos-c">89.8%</td><td>954.80</td><td>1,060</td><td class="pos-c">90.1%</td><td class="pos-c">756.75万</td><td class="pos-c">105.20万$</td></tr>
+    <tr class="tr-total"><td>17楼合计</td><td>27,203.68</td><td>36,400</td><td class="warn-c">74.7%</td><td>3,900.78</td><td>5,250</td><td class="warn-c">74.3%</td><td>9,196.32万</td><td>1,349.22万$</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<!-- 05 DEPT -->
+<section id="dept">
+<div class="sh"><div class="sn">05 · DEPT DETAIL</div><div class="st">四部门分部深度评估</div></div>
+
+<!-- 三部 -->
+<div class="dh"><span class="dbadge c3">三部</span><div><div class="dn">进出口三部</div><div class="dm">周妍 / 周洁（副经理）· 业务组长：Sherry · 15人</div></div><div class="dtrg"><div class="dtrgl">全年内部目标</div><div class="dtrgv" style="color:var(--c3)">1,970万$</div></div></div>
+<div class="kg4">
+  <div class="kc c3"><div class="kl">1–8月销售</div><div class="kv">8,926.33<span class="ku">万</span></div><div class="kd neg">↓−7.07% vs 25年同期</div></div>
+  <div class="kc c3"><div class="kl">1–8月创汇</div><div class="kv">1,275.19<span class="ku">万$</span></div><div class="kd neg">↓−7.07% vs 25年同期</div></div>
+  <div class="kc c3"><div class="kl">1–8月利润预估</div><div class="kv">596<span class="ku">万</span></div><div class="kd pos">全楼最高，利润率约6.7%</div></div>
+  <div class="kc c3"><div class="kl">人均创汇（1–8月）</div><div class="kv">85.0<span class="ku">万$/人</span></div><div class="kd warn">目标131.3万$/人 · 完成64.7%</div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div>
+  <div class="pb-item"><div class="pb-label"><span>Body Active（Sherry组）</span><span style="color:var(--warn)">759.81/1,150 · 66.1%</span></div><div class="pb-track"><div class="pb-fill" style="width:66.1%;background:var(--c3)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>COG Top</span><span style="color:var(--neg)">51.81/250 · 20.7%</span></div><div class="pb-track"><div class="pb-fill" style="width:20.7%;background:var(--neg)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>Sleepwear（孟加拉分流）</span><span style="color:var(--pos)">169.32/180 · 94.1%</span></div><div class="pb-track"><div class="pb-fill" style="width:94.1%;background:var(--pos)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>Just Jeans + Dotti</span><span style="color:var(--pos)">277.85/220 · 126.3%</span></div><div class="pb-track"><div class="pb-fill" style="width:100%;background:var(--pos)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>Witchery（新客）</span><span style="color:var(--neg)">0/50 · 0%</span></div><div class="pb-track"><div class="pb-fill" style="width:0%;background:var(--neg)"></div></div></div>
+</div>
+<div style="font-size:12px;color:var(--fg2);line-height:1.9">
+  <div class="pi ok">✅ Just Jeans + Dotti 1–8月累计277.85万$，完成126.3%，已超全年计划，是三部最突出的增长亮点</div>
+  <div class="pi ok">✅ Body Active 1–8月累计759.81万$，完成66.1%，基本接近时间进度，仍是三部全年达标的主力支撑</div>
+  <div class="pi warn">⚠ COG Top 1–8月仅51.81万$，完成20.7%，明显落后，需要重点推动后续订单转化</div>
+  <div class="pi ok">✅ Sleepwear 1–8月累计169.32万$，完成94.1%，较前期明显改善，基本接近全年目标</div>
+  <div class="pi bad">🔴 Witchery新客仍为零进展；三部全年目标1,970万$，9–12月仍需完成694.81万$，需依靠Body Active与Just Jeans/Dotti继续补量</div>
+</div>
+</div>
+<hr class="dv">
+
+<!-- 31部 -->
+<div class="dh"><span class="dbadge c31">31部</span><div><div class="dn">进出口31部</div><div class="dm">周妍 / 陈丽微（副经理）· 业务组长：Jessy · 10.5人</div></div><div class="dtrg"><div class="dtrgl">全年内部目标</div><div class="dtrgv" style="color:var(--c31)">900万$</div></div></div>
+<div class="kg4">
+  <div class="kc c31"><div class="kl">1–8月销售</div><div class="kv">3,455.27<span class="ku">万</span></div><div class="kd pos">↑+16.41% vs 25年同期</div></div>
+  <div class="kc c31"><div class="kl">1–8月创汇</div><div class="kv">493.61<span class="ku">万$</span></div><div class="kd pos">↑+16.41% vs 25年同期</div></div>
+  <div class="kc c31"><div class="kl">1–8月利润预估</div><div class="kv">196.88<span class="ku">万</span></div><div class="kd warn">利润率约5.7%</div></div>
+  <div class="kc c31"><div class="kl">人均创汇（1–8月）</div><div class="kv">47.0<span class="ku">万$/人</span></div><div class="kd neg">目标85.7万$/人 · 完成54.8%</div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div>
+  <div class="pb-item"><div class="pb-label"><span>Etam-Undiz（Vivian/陈丽微组）</span><span style="color:var(--warn)">106.78/180 · 59.3%</span></div><div class="pb-track"><div class="pb-fill" style="width:59.3%;background:var(--c31)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>Etam主品牌</span><span style="color:var(--pos)">146.19/120 · 121.8%</span></div><div class="pb-track"><div class="pb-fill" style="width:100%;background:var(--pos)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>COG Supre（李佳妮组）</span><span style="color:var(--warn)">153.46/300 · 51.2%</span></div><div class="pb-track"><div class="pb-fill" style="width:51.2%;background:var(--warn)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>COG Lady（Jessy组）</span><span style="color:var(--warn)">57.68/120 · 48.1%</span></div><div class="pb-track"><div class="pb-fill" style="width:48.1%;background:var(--warn)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>COG Men（Jessy组）</span><span style="color:var(--neg)">12.53/80 · 15.7%</span></div><div class="pb-track"><div class="pb-fill" style="width:15.7%;background:var(--neg)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>Myer（新客）</span><span style="color:var(--neg)">0/50 · 0%</span></div><div class="pb-track"><div class="pb-fill" style="width:0%;background:var(--neg)"></div></div></div>
+</div>
+<div style="font-size:12px;color:var(--fg2);line-height:1.9">
+  <div class="pi ok">✅ Etam主品牌1–8月累计146.19万$，完成121.8%，已超全年计划，是31部当前最强支撑</div>
+  <div class="pi warn">⚠ Etam-Undiz累计106.78万$，完成59.3%；COG Supre累计153.46万$，完成51.2%，两条线仍需在9–12月继续补量</div>
+  <div class="pi warn">⚠ COG Lady累计57.68万$，完成48.1%，进度偏慢；需要提升后续订单转化和毛利质量</div>
+  <div class="pi bad">🔴 COG Men累计12.53万$，完成15.7%，仍为31部最弱产品线，需要重点复盘款式、价格和客户需求匹配</div>
+  <div class="pi bad">🔴 31部整体1–8月创汇493.61万$，完成54.8%，9–12月仍需406.39万$，后续压力仍然较大</div>
+</div>
+</div>
+<hr class="dv">
+
+<!-- 四部 -->
+<div class="dh"><span class="dbadge c4">四部</span><div><div class="dn">进出口四部</div><div class="dm">姜露平 / 高小娜（副经理）· 业务组长：Barry（虞骅勇）· 彭玲玉 · 12.1人</div></div><div class="dtrg"><div class="dtrgl">全年内部目标</div><div class="dtrgv" style="color:var(--c4)">1,320万$</div></div></div>
+<div class="kg4">
+  <div class="kc c4"><div class="kl">1–8月销售</div><div class="kv">8,158.83<span class="ku">万</span></div><div class="kd pos">↑+18.59% vs 25年同期</div></div>
+  <div class="kc c4"><div class="kl">1–8月创汇</div><div class="kv">1,177.18<span class="ku">万$</span></div><div class="kd pos">↑+22.23% vs 25年同期</div></div>
+  <div class="kc c4"><div class="kl">1–8月利润预估</div><div class="kv">366.5<span class="ku">万</span></div><div class="kd neg">利润率约4.5%，需修复</div></div>
+  <div class="kc c4"><div class="kl">人均创汇（1–8月）</div><div class="kv">97.3<span class="ku">万$/人</span></div><div class="kd pos">目标109.1万$/人 · 完成89.2% ✅</div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div>
+  <div class="pb-item"><div class="pb-label"><span>Cortefiel（彭玲玉组）</span><span style="color:var(--pos)">471.97/480 · 98.3%</span></div><div class="pb-track"><div class="pb-fill" style="width:98.3%;background:var(--c4)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>Big W（女装+男装）</span><span style="color:var(--pos)">416.93/550 · 75.8%</span></div><div class="pb-track"><div class="pb-fill" style="width:75.8%;background:var(--c4)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>Auchan</span><span style="color:var(--pos)">213.48/170 · 125.6%</span></div><div class="pb-track"><div class="pb-fill" style="width:100%;background:var(--pos)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>Country Road（新客）</span><span style="color:var(--neg)">0/50 · 0%</span></div><div class="pb-track"><div class="pb-fill" style="width:0%;background:var(--neg)"></div></div></div>
+</div>
+<div style="font-size:12px;color:var(--fg2);line-height:1.9">
+  <div class="pi ok">✅ 四部1–8月创汇1,177.18万$，完成全年目标89.2%，9–12月仅需142.82万$即可完成官方目标</div>
+  <div class="pi ok">✅ Cortefiel累计471.97万$，完成98.3%；Auchan累计213.48万$，已超全年计划，是四部完成目标的重要支撑</div>
+  <div class="pi warn">⚠ Big W女装和男装合并后1–8月累计416.93万$，完成75.8%；但商超订单受利率和原材料价格影响，利润率大幅度降低</div>
+  <div class="pi warn">⚠ Big W和Auchan后续接单需继续关注利润率，不宜只以销售规模作为判断标准</div>
+  <div class="pi bad">🔴 Country Road、Meijer均未实质推进；10月历史断档需提前防守</div>
+</div>
+</div>
+<hr class="dv">
+
+<!-- 26部 -->
+<div class="dh"><span class="dbadge c26">26部</span><div><div class="dn">进出口26部</div><div class="dm">姜露平 / 沈优优（副经理）· 业务组长：Kelly · Bella（陈启旦）· 11.5人</div></div><div class="dtrg"><div class="dtrgl">全年内部目标</div><div class="dtrgv" style="color:var(--c26)">1,060万$</div></div></div>
+<div class="kg4">
+  <div class="kc c26"><div class="kl">1–8月销售</div><div class="kv">6,663.25<span class="ku">万</span></div><div class="kd pos">↑+65.93% vs 25年同期</div></div>
+  <div class="kc c26"><div class="kl">1–8月创汇</div><div class="kv">954.80<span class="ku">万$</span></div><div class="kd pos">↑+69.33% vs 25年同期</div></div>
+  <div class="kc c26"><div class="kl">1–8月利润预估</div><div class="kv">361<span class="ku">万</span></div><div class="kd warn">利润率约5.4%，账期承压</div></div>
+  <div class="kc c26"><div class="kl">人均创汇（1–8月）</div><div class="kv">83.0<span class="ku">万$/人</span></div><div class="kd warn">目标92.2万$/人 · 完成90.1% ✅</div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div>
+  <div class="pb-item"><div class="pb-label"><span>O'Stin MOC（Bella/陈启旦）</span><span style="color:var(--pos)">240/360 · 66.7%</span></div><div class="pb-track"><div class="pb-fill" style="width:66.7%;background:var(--c26)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>O'Stin FUNDAY（Kelly/周镔）</span><span style="color:var(--pos)">129/220 · 58.6%</span></div><div class="pb-track"><div class="pb-fill" style="width:58.6%;background:var(--c26)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>O'Stin WOC（Kelly/刘欣）</span><span style="color:var(--pos)">160/300 · 53.3%</span></div><div class="pb-track"><div class="pb-fill" style="width:53.3%;background:var(--c26)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>O'Stin Kids（Bella）</span><span style="color:var(--pos)">115/190 · 60.5%</span></div><div class="pb-track"><div class="pb-fill" style="width:60.5%;background:var(--c26)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>LAMODA</span><span style="color:var(--warn)">24/50 · 48.0%</span></div><div class="pb-track"><div class="pb-fill" style="width:48%;background:var(--warn)"></div></div></div>
+  <div class="pb-item"><div class="pb-label"><span>TVOE（新客）</span><span style="color:var(--warn)">9/50 · 18.0%</span></div><div class="pb-track"><div class="pb-fill" style="width:18%;background:var(--warn)"></div></div></div>
+</div>
+<div style="font-size:12px;color:var(--fg2);line-height:1.9">
+  <div class="pi ok">✅ 旺季5月1,827万+6月1,638万完美兑现，是全楼Q2绝对主力</div>
+  <div class="pi ok">✅ FUNDAY进度88%领跑，EL GANSO遗留收汇问题已解决</div>
+  <div class="pi warn">⚠ TVOE首单9万$落地，新客孵化开始破冰，需加速到年内完成目标</div>
+  <div class="pi warn">⚠ O'Stin业务高度集中（≥90%），单一客户风险高；155天账期限制利润空间</div>
+  <div class="pi bad">🔴 Country Road、Pepco均零进展，新客多元化是中长期必须解决的结构问题</div>
+</div>
+</div>
+</section>
+
+<!-- 06 H2 -->
+<section id="h2">
+<div class="sh"><div class="sn">06 · H2 DEPLOYMENT</div><div class="st">下半年工作部署（8–12月）</div>
+<div class="sd">基于4月20日全楼工作会议精神与各部门实际进度，全楼H2需完成销售<em class="hi">12,762万</em>、创汇<em class="hi">1,880万$</em>。四部和26部已基本锁定，<em class="warn">三部和31部是全年能否达标的关键变量</em>，9月是全楼最重要的单月（三部FLEECE旺季+31部Cotton On高峰）。</div></div>
+<div class="plan-grid">
+  <div class="pc"><div class="pp">8–9月 · 旺季决战</div><div class="pt" style="color:var(--cx)">全楼最重要冲量窗口</div>
+    <div class="pi hi">26部：O'Stin旺季峰值，提前锁定松鸿、勇发等主力工厂产能，冲刺8月1,200万+目标</div>
+    <div class="pi hi">三部：Cotton On Body FLEECE秋冬主力下单期——与Sherry组确认越南工厂+裕尚Q3接单比例，目标海外50%</div>
+    <div class="pi hi">31部：Q3是全年翻盘唯一窗口，Etam秋冬系列样品必须8月前确认，Undiz有机棉9月节点</div>
+    <div class="pi warn">四部：8月Cortefiel执行关键期，严控大货货期，防止因交期问题影响Q4接单；同步推动Big W Sourcing Trip深化合作</div>
+  </div>
+  <div class="pc"><div class="pp">10月 · 风险防守</div><div class="pt" style="color:var(--warn)">历史断档主动应对</div>
+    <div class="pi bad">四部预警：25年10月仅258万（全年最低，Cortefiel集中出货后断档），需提前布局欧尚Q4订单，目标10月≥400万</div>
+    <div class="pi warn">三部：确认Witchery首单样品进度；PLUSH FLEECE面料开发10月前完成内部评审并提交样品</div>
+    <div class="pi warn">31部：NAR小批量高频订单毛利管控机制全面落地（控制低毛利PO比例）；Myer新客10月节点复盘</div>
+    <div class="pi ok">26部：O'Stin旺季后监控库存消化，判断Q4补单可能性；TVOE电商第二单跟进</div>
+  </div>
+  <div class="pc"><div class="pp">11–12月 · 收官启动</div><div class="pt" style="color:var(--pos)">年度达标与27年布局</div>
+    <div class="pi hi">三部：冲刺全年目标，Cotton On Body年底基础款复购；越南河内新工厂首批接单，验证产能可行性</div>
+    <div class="pi hi">31部：若H2达标困难，11月前启动27年COG Men/Lady客户结构调整方案讨论</div>
+    <div class="pi ok">四部：Country Road首单目标年内落地（领导重视，精品订单模式验证）；VER补充接单；完成欧尚Q1 2027预排</div>
+    <div class="pi ok">26部：Ostin 2027年提前于上海Ostin以及俄罗斯各品牌主管沟通客人的年度预算，提前布局</div>
+    <div class="pi hi">全楼12月：完成2027年目标计划</div>
+  </div>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>部门</th><th>25年H2实绩（万$）</th><th>H2官方缺口（万$）</th><th>vs 25年H2</th><th>关键客户支撑</th><th>难度评估</th></tr></thead>
+  <tbody>
+    <tr><td>三部</td><td>619</td><td class="neg-c">887</td><td class="neg-c">↑43%</td><td>COG Body FLEECE · Just Jeans Q4</td><td class="neg-c">⚠ 高难度</td></tr>
+    <tr><td>31部</td><td>374</td><td class="neg-c">534</td><td class="neg-c">↑43%</td><td>Etam秋冬系列 · COG Supre Q3</td><td class="neg-c">🔴 极高难度</td></tr>
+    <tr><td>四部</td><td>362</td><td class="pos-c">275</td><td class="pos-c">↓24%</td><td>Cortefiel Q3执行 · Big W Q3–Q4</td><td class="pos-c">✅ 可控</td></tr>
+    <tr><td>26部</td><td>429</td><td class="pos-c">184</td><td class="pos-c">↓57%</td><td>O'Stin Q3旺季 · TVOE第二单</td><td class="pos-c">✅ 基本确定</td></tr>
+    <tr class="tr-total"><td>17楼合计</td><td>1,784</td><td>1,880</td><td class="warn-c">↑5%</td><td>—</td><td class="warn-c">⚠ 三部31部为关键</td></tr>
+  </tbody>
+</table></div>
+<div class="kg4">
+  <div class="kc c3"><div class="kl">三部 H2人均缺口</div><div class="kv">59.1<span class="ku">万$/人</span></div><div class="kd neg">H1月均9.7万/人，H2月均需14.8万/人</div></div>
+  <div class="kc c31"><div class="kl">31部 H2人均缺口</div><div class="kv">50.9<span class="ku">万$/人</span></div><div class="kd neg">H1月均5.0万/人→H2月均需10.2万/人（翻倍）</div></div>
+  <div class="kc c4"><div class="kl">四部 H2人均缺口</div><div class="kv">22.7<span class="ku">万$/人</span></div><div class="kd pos">压力最小，月均仅4.5万/人</div></div>
+  <div class="kc c26"><div class="kl">26部 H2人均缺口</div><div class="kv">16.0<span class="ku">万$/人</span></div><div class="kd pos">基本已由O'Stin旺季锁定</div></div>
+</div>
+</section>
+
+<!-- 07 CONCLUSION -->
+<section id="risk">
+<div class="sh"><div class="sn">08 · CONCLUSION</div><div class="st">工作结论</div></div>
+<div class="conclusion">
+  <h3>综合结论 · 贯彻4月20日全楼工作会议精神</h3>
+  <p>2026年H1，全楼整体规模同比回升，<em class="pos">四部（+29%）和26部旺季（+58%）</em>是最强正向支撑，H1合计达到19,946万，同比+10.2%。利润方面，三部以675万贡献全楼最高，但<em class="neg">四部4月利润率1.37%</em>是本年度最需要管理层高度关注的单一数据点。</p>
+  <p>4月20日会议确定的三个方向：<em class="hi">①维护核心客户基本盘</em>——三部Body/Just Jeans、31部Etam、四部Cortefiel/Big W、26部O'Stin，均需在H2前完成Q3-Q4关键订单锁定；<em class="hi">②加速新客节点落单</em>——Witchery（三部）、Myer（31部）、Country Road（四部）、TVOE（26部），均需在Q3内完成至少样品或首单确认；<em class="hi">③强化毛利管控</em>——建议每月在管理报告中增加毛利率vs去年同期比较列，并制定最低毛利率警戒线。</p>
+  <p>全楼年度完成的关键路径只有一条：<em class="warn">三部Q3 FLEECE旺季必须强势回归（目标月均1,200万+）</em>，同时<em class="warn">31部Etam秋冬系列Q3爆发（目标8–9月合计600万+）</em>。这两个数字若能兑现，全楼将大概率完成全年目标，否则即使四部和26部超额，总缺口仍将超过1,000万$，无法弥补。</p>
+</div>
+</section>
+
+</div>
+<footer>宁波狮丹努进出口有限公司第一分公司 · 四部门经营分析 · 数据截至2026年8月 · 含4月20日全楼会议精神 · 仅供内部决策参考 · 49人团队</footer>
+
+<script>
+const G='rgba(255,255,255,0.06)',T='#4a5268';
+const C={c3:'#5b9fff',c31:'#2dd4aa',c4:'#fdb94a',c26:'#f06080',cx:'#b48fff',gold:'#c9a84c'};
+
+// Profit donut
+new Chart(document.getElementById('profitChart'),{type:'doughnut',data:{labels:['三部\n596万','31部\n196.88万','四部\n366.5万','26部\n361万'],datasets:[{data:[596,196.88,366.5,361],backgroundColor:[C.c3,C.c31,C.c4,C.c26],borderWidth:0,hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:true,position:'right',labels:{color:T,font:{size:11},boxWidth:10,padding:12}}}}});
+
+// Margin comparison
+new Chart(document.getElementById('marginChart'),{type:'bar',data:{labels:['三部','31部','四部','26部'],datasets:[{label:'Q1利润率',data:[7.16,5.80,6.01,5.98],backgroundColor:[C.c3+'88',C.c31+'88',C.c4+'88',C.c26+'88'],borderRadius:4},{label:'1–8月预估',data:[6.7,5.7,4.5,5.4],backgroundColor:[C.c3+'cc',C.c31+'cc',C.c4+'cc',C.c26+'cc'],borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{color:T,font:{size:11},boxWidth:10,padding:10}}},scales:{x:{ticks:{color:T,font:{size:11}},grid:{color:G}},y:{ticks:{color:T,font:{size:10},callback:v=>v+'%'},grid:{color:G}}}}});
+
+// Nav
+const secs=[...document.querySelectorAll('section[id]')],nls=[...document.querySelectorAll('nav a')];
+secs.forEach(s=>new IntersectionObserver(es=>{if(es[0].isIntersecting){nls.forEach(l=>l.classList.remove('on'));const l=document.querySelector('nav a[href="#'+s.id+'"]');if(l)l.classList.add('on')}},{threshold:.18,rootMargin:'-80px 0 -60% 0'}).observe(s));
+</script>
+</body>
+</html>
